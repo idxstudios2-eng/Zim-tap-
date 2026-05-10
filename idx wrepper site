@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zim Tap Wrapper</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: #fff;
+    }#splash {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  z-index: 999;
+}
+
+#continueBtn {
+  background: #f58220;
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#appFrame {
+  width: 100%;
+  height: calc(100vh - 70px);
+  border: none;
+  display: none;
+}
+
+#bottomWrapper {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 70px;
+  background: #f58220;
+  z-index: 1000;
+  display: none;
+}
+
+  </style>
+</head>
+<body>  <div id="splash">
+    <button id="continueBtn">Continue</button>
+  </div>  <iframe
+    id="appFrame"
+    src="https://idx-secure-link.base44.app">
+  </iframe>  <div id="bottomWrapper"></div>  <script>
+    const splash = document.getElementById('splash');
+    const frame = document.getElementById('appFrame');
+    const bottom = document.getElementById('bottomWrapper');
+
+    document.getElementById('continueBtn').onclick = () => {
+      splash.style.display = 'none';
+      frame.style.display = 'block';
+      bottom.style.display = 'block';
+    };
+  </script></body>
+</html>
